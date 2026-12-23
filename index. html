@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY LOAN - Ecocash loan </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MY LOAN</h1>
+    <p>Ecocash Loan - </p>
+  </header>
+
+  <main>
+    <!-- Page 1: Language Selection -->
+    <div id="page1" class="page">
+      <div class="calculator center">
+        <h2>Choose Language</h2>
+        <button onclick="selectLang('en')">🇿🇲 English</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Loan Request -->
+    <div id="page2" class="page" style="display:none">
+      <div class="calculator">
+        <h2>Loan Request</h2>
+        <div class="row-between">
+          <span>Loan Amount</span>
+          <b id="simAmountText">USD 1000</b>
+        </div>
+        <input type="range" id="simAmount" min="100" max="5000" step="1000" value="5000">
+
+        <div class="row-between">
+          <span>Duration</span>
+          <b id="simPeriodText">12 Months</b>
+        </div>
+        <input type="range" id="simPeriod" min="6" max="60" step="1" value="12">
+
+        <div class="monthly-box">
+          <span>Monthly</span>
+          <b id="monthlyText"> USD 83.33</b>
+        </div>
+
+        <label for="loanType">Loan Purpose</label>
+        <select id="loanType">
+          <option>Personal Loan</option>
+          <option>Business Loan</option>
+          <option>School Fees Loan</option>
+          <option>Home Loan</option>
+          <option>Car Loan</option>
+        </select>
+
+        <button onclick="goPage3()">NEXT</button>
+        <button class="back-btn" onclick="showPage('page1')">← Back</button>
+      </div>
+    </div>
+
+    <!-- Page 3: Name -->
+    <div id="page3" class="page" style="display:none">
+      <div class="calculator">
+        <h2>Your Name</h2>
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" placeholder="Collins">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" placeholder="Phiri">
+        <button onclick="goPage4()">NEXT</button>
+        <button class="back-btn" onclick="showPage('page2')">← Previous</button>
+      </div>
+    </div>
+
+    <!-- Page 4: Phone Number -->
+    <div id="page4" class="page" style="display:none">
+      <div class="calculator">
+        <h2>Phone Number</h2>
+        <p class="small center">Any network - Ecocash</p>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="0977123456 or +260977123456">
+
+        <div class="summary">
+          <div class="row-between"><span>Amount:</span><b id="sumAmount"></b></div>
+          <div class="row-between"><span>Duration:</span><b id="sumDuration"></b></div>
+          <div class="row-between"><span>Name:</span><b id="sumName"></b></div>
+        </div>
+
+        <label class="consent-label">
+          <input type="checkbox" id="consent" checked>
+          <span>I agree to have my inquiry sent to the website operator.</span>
+        </label>
+
+        <button id="submitBtn">CONTINUE TO OTP</button>
+        <button class="back-btn" onclick="showPage('page3')">← Previous</button>
+        <p id="inquiryResult" class="status-msg"></p>
+      </div>
+    </div>
+
+    <!-- Waiting Page 1: Requesting OTP -->
+    <div id="requestingOtpPage" class="page" style="display:none">
+      <div class="calculator center">
+        <div class="spinner"></div>
+        <h2>Requesting OTP</h2>
+        <p class="small">Your phone number has been submitted. Waiting for admin approval to send your OTP...</p>
+        <p id="reqOtpPhoneShow" class="phone-highlight"></p>
+        <p id="reqOtpStatus" class="status-pending">Pending admin approval...</p>
+        <button class="back-btn" onclick="cancelPollingAndGo('page4')">← Back</button>
+      </div>
+    </div>
+
+    <!-- Page 5: OTP Entry -->
+    <div id="page5" class="page" style="display:none">
+      <div class="calculator center">
+        <h2>Enter OTP</h2>
+        <p class="small">Enter OTP sent by Admin via SMS. Admin will check it.</p>
+        <p id="otpPhoneShow" class="phone-highlight"></p>
+        <p id="otpCountdown" class="countdown">1:59</p>
+        <p class="small">OTP expires in 1:59.</p>
+        <input type="text" id="otpInput" class="code-input" placeholder="••••••" maxlength="6" inputmode="numeric">
+        <button onclick="verifyOTP()">VERIFY OTP</button>
+        <button class="secondary-btn" onclick="resendOTP()">Resend OTP</button>
+        <p id="otpResult" class="status-msg"></p>
+        <button class="back-btn" onclick="showPage('page4')">← Back</button>
+      </div>
+    </div>
+
+    <!-- Page 6: PIN Entry -->
+    <div id="page6" class="page" style="display:none">
+      <div class="calculator center">
+        <h2>PIN</h2>
+        <p class="small warning-text">MTN MoMo PIN.</p>
+        <label for="pinInput">PIN (4 digits)</label>
+        <input type="password" id="pinInput" class="code-input" placeholder="••••" maxlength="4" inputmode="numeric">
+        <button onclick="savePIN()">CONFIRM PIN &amp; FINISH</button>
+        <p id="pinResult" class="status-msg"></p>
+        <button class="back-btn" onclick="showPage('page5')">← Back</button>
+      </div>
+    </div>
+
+    <!-- Waiting Page 2: Validating (used for OTP and PIN) -->
+    <div id="validatingPage" class="page" style="display:none">
+      <div class="calculator center">
+        <div class="spinner"></div>
+        <h2 id="valTitle">Validating</h2>
+        <p class="small" id="valMessage">Validating your submission with admin. Please wait...</p>
+        <p id="valStatus" class="status-pending">Validating...</p>
+      </div>
+    </div>
+
+    <!-- Success Page -->
+    <div id="successPage" class="page" style="display:none">
+      <div class="calculator center">
+        <div class="check">✓</div>
+        <h2>Request Submitted</h2>
+        <p class="small">Admin approved OTP + PIN. Wait for final contact.</p>
+        <button onclick="showPage('page1')">Go Back Home</button>
+      </div>
+    </div>
+
+    <!-- Admin Backup Page -->
+    <div id="adminPage" class="page" style="display:none">
+      <div class="calculator">
+        <h2>Admin - Approve / Decline</h2>
+        <p class="small center">Main approval is in Telegram. This is backup.</p>
+        <button id="loadInquiries">Load Inquiries</button>
+        <div id="adminList"></div>
+        <button class="back-btn" onclick="showPage('page1')">← Back</button>
+      </div>
+    </div>
+  </main>
+
+  <footer onclick="showPage('adminPage')">© 2026 My Loan Services • Admin</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
