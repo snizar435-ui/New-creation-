@@ -1,0 +1,277 @@
+ {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #ffcc00;
+  color: #111827;
+  text-align: center;
+  padding: 18px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+}
+
+.page {
+  width: 100%;
+  max-width: 420px;
+}
+
+.calculator {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+.center {
+  text-align: center;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin: 12px 0 6px;
+  text-align: left;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 12px;
+  color: #4b5563;
+  margin: 14px 0;
+}
+
+.consent-label input[type="checkbox"] {
+  width: auto;
+  margin-top: 2px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+select:focus {
+  border-color: #e6a800;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 8px 0 18px;
+  accent-color: #ffcc00;
+  cursor: pointer;
+}
+
+.code-input {
+  text-align: center;
+  font-size: 28px !important;
+  letter-spacing: 8px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.monthly-box {
+  background: #fff8db;
+  border: 1px solid #ffe066;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.summary {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+
+button {
+  width: 100%;
+  padding: 13px 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ffcc00;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+button:hover {
+  background: #f0be00;
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+.secondary-btn {
+  background: #eef2ff;
+  color: #1f2937;
+}
+
+.secondary-btn:hover {
+  background: #e0e7ff;
+}
+
+.back-btn {
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #e5e7eb;
+}
+
+.small {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.warning-text {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.phone-highlight {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 8px 0;
+}
+
+.countdown {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e6a800;
+  margin: 6px 0;
+}
+
+.status-msg {
+  font-size: 13px;
+  margin-top: 10px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.status-pending {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e6a800;
+  margin: 10px 0 6px;
+}
+
+/* Loading spinner for Requesting OTP & Validating pages */
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #ffcc00;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.check {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 auto 12px;
+}
+
+#adminList {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: #6b7280;
+  cursor: pointer;
+}
